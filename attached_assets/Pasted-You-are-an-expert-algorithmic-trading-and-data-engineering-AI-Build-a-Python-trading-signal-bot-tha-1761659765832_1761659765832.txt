@@ -1,0 +1,116 @@
+You are an expert algorithmic-trading and data-engineering AI.
+Build a Python trading signal bot that connects to live TradingView data (for markets available on both TradingView and Quotex, such as EUR/USD, GBP/USD, USD/JPY, XAU/USD, etc.) and predicts whether the next 1-minute candle will go UP 🔼 or DOWN 🔽.
+
+🧠 Main Requirements
+
+Language: Python 3
+
+Libraries: pandas, numpy, ta, xgboost, scikit-learn, asyncio, requests, websocket-client, tvdatafeed
+
+Data Source:
+
+Connect directly to TradingView’s WebSocket feed or use tvdatafeed to fetch live 1-minute OHLC candles.
+
+The bot must automatically detect a new 1-minute candle and trigger the prediction.
+
+If connection drops, it must reconnect automatically.
+
+📊 Market Selection
+
+The user can choose multiple markets (symbols) such as:
+["EURUSD", "GBPUSD", "USDJPY", "AUDUSD", "XAUUSD", "BTCUSD"]
+
+The bot should stream and process all selected pairs simultaneously, giving individual 1-minute predictions for each.
+
+Allow easy editing of pairs via a simple config file or list at the top of the code.
+
+⚙️ Trading Rule
+
+Bot is designed only for 1-minute trades.
+
+Each prediction corresponds to the next 1-minute candle.
+
+No other timeframes are used.
+
+📈 Technical Indicators to Compute per Pair
+
+RSI (14)
+
+MACD (12, 26, 9)
+
+EMA (8, 21)
+
+SMA (5, 20, 50)
+
+Bollinger Bands (20, 2)
+
+ATR (14)
+
+OBV (On-Balance Volume)
+
+RSM (Relative Strength Momentum) = normalized average of RSI + MACD histogram + Stochastic %K
+
+🤖 Prediction Model
+
+Use XGBoost or RandomForestClassifier.
+
+Continuously update on a rolling window of recent candles (e.g. last 300).
+
+Predict Next Candle Direction (UP if next_close > current_close else DOWN).
+
+Output both prediction and confidence %.
+
+🪄 Live Output Example
+Pair: EUR/USD (OTC)
+Timeframe: 1-Minute
+Next Candle: UP 🔼
+Confidence: 78%
+RSI: 54 | MACD: 0.0021 | EMA8>EMA21: True
+-----------------------------------------
+Pair: XAU/USD
+Next Candle: DOWN 🔽
+Confidence: 65%
+RSI: 62 | MACD: -0.0018 | EMA8>EMA21: False
+
+
+Save every signal in signals_log.csv.
+
+Optional: send signals to Telegram or Discord bot.
+
+🧩 Code Structure
+
+connect_to_tradingview() – connect to feed (multi-pair).
+
+process_new_candle(symbol) – compute indicators for that pair.
+
+predict_next_candle(symbol) – generate prediction.
+
+send_signal(symbol) – print/log/notify.
+
+auto_reconnect() – handle connection drops.
+
+main() – orchestrate the live loop.
+
+🚀 Extras
+
+Config file for pair list, API settings, and thresholds.
+
+Optional GUI (Streamlit/Tkinter) showing live signals and chart updates.
+
+Feature importance plot (XGBoost).
+
+Auto-restart on error.
+
+Summary stats (accuracy, hit rate, avg confidence) every 50 signals.
+
+📋 Final Instruction to the AI
+
+Generate the complete, well-commented Python code implementing all of the above.
+Include a brief setup guide explaining how to:
+
+Install dependencies
+
+Add TradingView credentials (if needed)
+
+Run the bot live for multiple pairs on 1-minute timeframe
+Code must be ready to run and stream live data from TradingView.
